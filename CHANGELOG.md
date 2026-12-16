@@ -4,6 +4,11 @@ Tutte le modifiche rilevanti a questo progetto saranno documentate in questo fil
 Il formato è basato su [Keep a Changelog](https://keepachangelog.com/it/1.0.0/),
 e questo progetto aderisce al [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.4] - 2026-12-16
+
+### Fixed
+- Modulo contatti: FormSubmit sostituito con webagency.srl/fs; la pagina /grazie/ si apre solo se l'invio riesce, altrimenti compare un errore con il telefono.
+
 ## [0.1.3] - 2026-11-09
 ### Changed
 - Perfezionamento dell'integrazione di **FormSubmit** su `idraulicoromasangiovanni.it`: aggiunti gli attributi HTML `name` a tutti i campi di input (`nome`, `telefono`, `indirizzo`, `servizio`, `dettagli`) per garantire il recapito completo e la piena compatibilità sia con fetch asincrono AJAX che con il submit nativo HTML.

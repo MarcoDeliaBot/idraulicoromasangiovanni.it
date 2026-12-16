@@ -19,6 +19,7 @@ export default function ContactForm({
 }: ContactFormProps) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
+  const [errore, setErrore] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -32,9 +33,10 @@ export default function ContactForm({
     e.preventDefault();
     if (!formData.consent || submitting) return;
     setSubmitting(true);
+    setErrore('');
 
     try {
-      await fetch(`https://formsubmit.co/ajax/${SITE_CONFIG.email}`, {
+      const response = await fetch(`https://webagency.srl/fs/ajax/${SITE_CONFIG.email}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -50,16 +52,22 @@ export default function ContactForm({
           _captcha: 'false',
         }),
       });
+      const esito = await response.json().catch(() => null);
+      if (response.ok && String(esito?.success) === 'true') {
+        router.push('/grazie/');
+        return;
+      }
+      setErrore(`Invio non riuscito. Riprova o chiama il ${SITE_CONFIG.phoneDisplay}.`);
     } catch {
-      // Fallback: prosegue comunque alla pagina di ringraziamento
+      setErrore(`Invio non riuscito. Riprova o chiama il ${SITE_CONFIG.phoneDisplay}.`);
     } finally {
-      router.push('/grazie/');
+      setSubmitting(false);
     }
   };
 
   return (
     <form
-      action={`https://formsubmit.co/${SITE_CONFIG.email}`}
+      action={`https://webagency.srl/fs/${SITE_CONFIG.email}`}
       method="POST"
       onSubmit={handleSubmit}
       className="card-light p-6 sm:p-8 space-y-4"
@@ -182,6 +190,12 @@ export default function ContactForm({
           e autorizzo il trattamento dei dati per la gestione della richiesta tecnica.
         </label>
       </div>
+
+      {errore && (
+        <p role="alert" className="text-sm font-semibold text-red-700">
+          {errore}
+        </p>
+      )}
 
       <button
         type="submit"
