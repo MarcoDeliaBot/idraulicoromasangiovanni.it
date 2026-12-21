@@ -59,8 +59,8 @@ export default function RootLayout({
     <html lang="it" className={`${inter.variable} font-sans`}>
       <head>
         {/* Google Analytics: gruppo nell'account Primo su Google (20/12/2026) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-RTXMJWTD9Q" />
-        <script dangerouslySetInnerHTML={{ __html: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RTXMJWTD9Q');(function(){function ev(n,p){if(typeof window.gtag==='function')window.gtag('event',n,p);}document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.getAttribute('href')||'';if(/^tel:/i.test(h))ev('click_telefono',{link_url:h});else if(/wa\\.me|api\\.whatsapp\\.com|^whatsapp:/i.test(h))ev('click_whatsapp',{link_url:h});},true);document.addEventListener('submit',function(e){var f=e.target;ev('invio_modulo',{form_id:(f&&(f.id||f.getAttribute('name')))||''});},true);})();" }} />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-FDWZ73RK1G" />
+        <script dangerouslySetInnerHTML={{ __html: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FDWZ73RK1G');(function(){function ev(n,p){if(typeof window.gtag==='function')window.gtag('event',n,p);}document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.getAttribute('href')||'';if(/^tel:/i.test(h))ev('click_telefono',{link_url:h});else if(/wa\\.me|api\\.whatsapp\\.com|^whatsapp:/i.test(h))ev('click_whatsapp',{link_url:h});},true);document.addEventListener('submit',function(e){var f=e.target;ev('invio_modulo',{form_id:(f&&(f.id||f.getAttribute('name')))||''});},true);})();" }} />
 
         <meta name="geo.region" content="IT-RM" />
         <meta name="geo.placename" content="Roma San Giovanni" />
